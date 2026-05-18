@@ -1,0 +1,485 @@
+/* ============================================
+   FITDAILY — Premium Design System
+   Dark/Light Mode + Glassmorphism + Animations
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+/* --- CSS Variables: Light Theme --- */
+:root {
+  --bg-primary: #f0f2f5;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(255,255,255,0.85);
+  --bg-card-hover: rgba(255,255,255,0.95);
+  --bg-navbar: rgba(255,255,255,0.8);
+  --bg-input: #f8f9fa;
+  --text-primary: #1a1a2e;
+  --text-secondary: #6c757d;
+  --text-muted: #adb5bd;
+  --border-color: rgba(0,0,0,0.08);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.08);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.1);
+  --shadow-glow: 0 0 30px rgba(99,102,241,0.15);
+  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  --accent: #667eea;
+  --accent-rgb: 102,126,234;
+  --success: #43e97b;
+  --danger: #f5576c;
+  --warning: #ffa726;
+  --card-blur: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- CSS Variables: Dark Theme --- */
+[data-theme="dark"] {
+  --bg-primary: #0a0a1a;
+  --bg-secondary: #12122a;
+  --bg-card: rgba(25,25,60,0.7);
+  --bg-card-hover: rgba(35,35,80,0.85);
+  --bg-navbar: rgba(15,15,35,0.85);
+  --bg-input: #1a1a3e;
+  --text-primary: #e8e8f0;
+  --text-secondary: #a0a0c0;
+  --text-muted: #6a6a8e;
+  --border-color: rgba(255,255,255,0.06);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.4);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --shadow-glow: 0 0 40px rgba(102,126,234,0.2);
+}
+
+/* --- Base --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background 0.5s ease, color 0.5s ease;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5,h6 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+
+a { color: var(--accent); text-decoration: none; transition: var(--transition); }
+a:hover { color: #8b9cf7; }
+
+/* --- Animated Background --- */
+.bg-animated {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1; overflow: hidden;
+}
+.bg-animated::before {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb),0.15) 0%, transparent 70%);
+  top: -200px; right: -200px; border-radius: 50%;
+  animation: floatBg 15s ease-in-out infinite;
+}
+.bg-animated::after {
+  content: ''; position: absolute; width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(240,147,251,0.1) 0%, transparent 70%);
+  bottom: -150px; left: -150px; border-radius: 50%;
+  animation: floatBg 20s ease-in-out infinite reverse;
+}
+
+/* --- Navbar --- */
+.navbar-fitdaily {
+  background: var(--bg-navbar);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem 1.5rem;
+  position: sticky; top: 0; z-index: 1000;
+  transition: var(--transition);
+}
+.navbar-brand-fitdaily {
+  font-family: 'Outfit', sans-serif; font-weight: 800; font-size: 1.5rem;
+  background: var(--gradient-1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+.nav-link-fitdaily {
+  color: var(--text-secondary) !important; font-weight: 500; font-size: 0.9rem;
+  padding: 0.5rem 1rem !important; border-radius: 10px;
+  transition: var(--transition); position: relative;
+}
+.nav-link-fitdaily:hover, .nav-link-fitdaily.active {
+  color: var(--text-primary) !important; background: var(--bg-card);
+}
+.nav-link-fitdaily.active::after {
+  content: ''; position: absolute; bottom: -2px; left: 50%;
+  transform: translateX(-50%); width: 20px; height: 3px;
+  background: var(--gradient-1); border-radius: 10px;
+}
+
+/* --- Theme Toggle --- */
+.theme-toggle {
+  position: relative; width: 56px; height: 28px;
+  border-radius: 14px; background: var(--bg-input);
+  border: 2px solid var(--border-color);
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; padding: 0 4px;
+}
+.theme-toggle .toggle-thumb {
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gradient-1);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white;
+  box-shadow: 0 2px 8px rgba(var(--accent-rgb),0.3);
+}
+[data-theme="dark"] .theme-toggle .toggle-thumb {
+  transform: translateX(26px);
+}
+
+/* --- Glass Card --- */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
+  border: 1px solid var(--border-color);
+  border-radius: 20px; padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+.glass-card:hover {
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+/* --- Stat Cards --- */
+.stat-card {
+  border-radius: 20px; padding: 1.5rem;
+  color: white; position: relative; overflow: hidden;
+  transition: var(--transition);
+}
+.stat-card::before {
+  content: ''; position: absolute; top: -30px; right: -30px;
+  width: 100px; height: 100px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+}
+.stat-card::after {
+  content: ''; position: absolute; bottom: -20px; left: -20px;
+  width: 70px; height: 70px; border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+.stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); }
+.stat-card .stat-icon { font-size: 2.2rem; opacity: 0.9; }
+.stat-card .stat-number { font-family: 'Outfit'; font-size: 2.2rem; font-weight: 800; }
+.stat-card .stat-label { font-size: 0.85rem; opacity: 0.85; font-weight: 500; }
+.stat-card-1 { background: var(--gradient-1); }
+.stat-card-2 { background: var(--gradient-4); }
+.stat-card-3 { background: var(--gradient-2); }
+.stat-card-4 { background: var(--gradient-3); }
+
+/* --- Buttons --- */
+.btn-gradient {
+  background: var(--gradient-1); color: white; border: none;
+  padding: 0.6rem 1.5rem; border-radius: 12px;
+  font-weight: 600; font-size: 0.9rem;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.btn-gradient:hover {
+  transform: translateY(-2px); color: white;
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb),0.35);
+}
+.btn-gradient::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+.btn-gradient:hover::after { left: 100%; }
+
+.btn-outline-glass {
+  background: transparent; color: var(--text-primary);
+  border: 1px solid var(--border-color); padding: 0.5rem 1.2rem;
+  border-radius: 12px; font-weight: 500; transition: var(--transition);
+}
+.btn-outline-glass:hover {
+  background: var(--bg-card); border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-danger-glass {
+  background: rgba(245,87,108,0.1); color: var(--danger);
+  border: 1px solid rgba(245,87,108,0.2); padding: 0.5rem 1.2rem;
+  border-radius: 12px; font-weight: 500; transition: var(--transition);
+}
+.btn-danger-glass:hover {
+  background: var(--danger); color: white;
+  box-shadow: 0 5px 20px rgba(245,87,108,0.3);
+}
+
+.btn-success-glass {
+  background: rgba(67,233,123,0.1); color: var(--success);
+  border: 1px solid rgba(67,233,123,0.2); padding: 0.5rem 1.2rem;
+  border-radius: 12px; font-weight: 500; transition: var(--transition);
+}
+.btn-success-glass:hover {
+  background: var(--success); color: white;
+  box-shadow: 0 5px 20px rgba(67,233,123,0.3);
+}
+
+/* --- Forms --- */
+.form-control-glass {
+  background: var(--bg-input); border: 1px solid var(--border-color);
+  border-radius: 12px; padding: 0.75rem 1rem;
+  color: var(--text-primary); font-size: 0.95rem;
+  transition: var(--transition);
+}
+.form-control-glass:focus {
+  background: var(--bg-input); border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.15);
+  color: var(--text-primary); outline: none;
+}
+.form-control-glass::placeholder { color: var(--text-muted); }
+
+.form-label-glass {
+  font-weight: 600; font-size: 0.85rem; color: var(--text-secondary);
+  margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+/* --- Tables --- */
+.table-glass {
+  width: 100%; border-collapse: separate; border-spacing: 0 8px;
+}
+.table-glass thead th {
+  background: transparent; color: var(--text-muted);
+  font-weight: 600; font-size: 0.8rem; text-transform: uppercase;
+  letter-spacing: 1px; padding: 0.8rem 1rem; border: none;
+}
+.table-glass tbody tr {
+  background: var(--bg-card); transition: var(--transition);
+}
+.table-glass tbody tr:hover {
+  background: var(--bg-card-hover); transform: scale(1.01);
+}
+.table-glass tbody td {
+  padding: 1rem; border: none; color: var(--text-primary);
+  vertical-align: middle;
+}
+.table-glass tbody tr td:first-child { border-radius: 12px 0 0 12px; }
+.table-glass tbody tr td:last-child { border-radius: 0 12px 12px 0; }
+
+/* --- Badges --- */
+.badge-success-glass {
+  background: rgba(67,233,123,0.15); color: #2ecc71;
+  padding: 0.4rem 0.8rem; border-radius: 20px;
+  font-weight: 600; font-size: 0.8rem;
+}
+.badge-warning-glass {
+  background: rgba(255,167,38,0.15); color: var(--warning);
+  padding: 0.4rem 0.8rem; border-radius: 20px;
+  font-weight: 600; font-size: 0.8rem;
+}
+
+/* --- Alerts --- */
+.alert-glass {
+  backdrop-filter: blur(10px); border-radius: 14px;
+  padding: 1rem 1.2rem; border: 1px solid;
+  font-weight: 500; animation: slideDown 0.5s ease;
+}
+.alert-glass-success {
+  background: rgba(67,233,123,0.1); border-color: rgba(67,233,123,0.2);
+  color: var(--success);
+}
+.alert-glass-danger {
+  background: rgba(245,87,108,0.1); border-color: rgba(245,87,108,0.2);
+  color: var(--danger);
+}
+
+/* --- Page Header --- */
+.page-header {
+  margin-bottom: 2rem;
+}
+.page-header h2 {
+  font-size: 1.8rem; font-weight: 800;
+  background: var(--gradient-1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* --- Auth Pages --- */
+.auth-wrapper {
+  min-height: 100vh; display: flex; align-items: center;
+  justify-content: center; padding: 2rem;
+  position: relative; overflow: hidden;
+}
+.auth-wrapper::before {
+  content: ''; position: absolute; width: 800px; height: 800px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb),0.2) 0%, transparent 70%);
+  top: -300px; right: -300px; border-radius: 50%;
+  animation: floatBg 12s ease-in-out infinite;
+}
+.auth-wrapper::after {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(240,147,251,0.15) 0%, transparent 70%);
+  bottom: -200px; left: -200px; border-radius: 50%;
+  animation: floatBg 18s ease-in-out infinite reverse;
+}
+.auth-card {
+  width: 100%; max-width: 440px; position: relative; z-index: 1;
+}
+.auth-card .glass-card {
+  padding: 2.5rem;
+}
+.auth-logo {
+  font-family: 'Outfit'; font-weight: 800; font-size: 2rem;
+  background: var(--gradient-1); -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; background-clip: text;
+  text-align: center; margin-bottom: 0.3rem;
+}
+.auth-subtitle {
+  text-align: center; color: var(--text-muted);
+  font-size: 0.9rem; margin-bottom: 2rem;
+}
+
+/* --- Workout Cards (mobile-friendly alternative) --- */
+.workout-card-item {
+  background: var(--bg-card); border: 1px solid var(--border-color);
+  border-radius: 16px; padding: 1.2rem; margin-bottom: 0.8rem;
+  transition: var(--transition);
+}
+.workout-card-item:hover {
+  background: var(--bg-card-hover); transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- Timeline (Progress) --- */
+.timeline-item {
+  position: relative; padding-left: 2rem; padding-bottom: 1.5rem;
+  border-left: 2px solid var(--border-color);
+}
+.timeline-item::before {
+  content: ''; position: absolute; left: -7px; top: 4px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--gradient-1);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb),0.3);
+}
+.timeline-item:last-child { border-left-color: transparent; }
+
+/* --- Quote Card --- */
+.quote-card {
+  background: var(--gradient-1); border-radius: 20px;
+  padding: 2rem; color: white; position: relative; overflow: hidden;
+}
+.quote-card::before {
+  content: '"'; position: absolute; top: -20px; left: 15px;
+  font-size: 8rem; opacity: 0.1; font-family: serif;
+}
+.quote-card .quote-text { font-size: 1.1rem; font-weight: 500; line-height: 1.6; position: relative; z-index: 1; }
+
+/* --- Footer --- */
+.footer-fitdaily {
+  text-align: center; padding: 2rem;
+  color: var(--text-muted); font-size: 0.85rem;
+  margin-top: 3rem; border-top: 1px solid var(--border-color);
+}
+
+/* --- Empty State --- */
+.empty-state {
+  text-align: center; padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+.empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatBg {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(30px,-30px) scale(1.05); }
+  66% { transform: translate(-20px,20px) scale(0.95); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Animation Classes */
+.animate-fadeInUp { animation: fadeInUp 0.6s ease forwards; opacity: 0; }
+.animate-delay-1 { animation-delay: 0.1s; }
+.animate-delay-2 { animation-delay: 0.2s; }
+.animate-delay-3 { animation-delay: 0.3s; }
+.animate-delay-4 { animation-delay: 0.4s; }
+.animate-delay-5 { animation-delay: 0.5s; }
+.animate-slideInLeft { animation: slideInLeft 0.5s ease forwards; opacity: 0; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .navbar-fitdaily { padding: 0.6rem 1rem; }
+  .stat-card .stat-number { font-size: 1.6rem; }
+  .stat-card { padding: 1rem; border-radius: 16px; }
+  .page-header h2 { font-size: 1.4rem; }
+  .glass-card { padding: 1.2rem; border-radius: 16px; }
+  .glass-card:hover { transform: none; }
+  .auth-card .glass-card { padding: 1.8rem; }
+  .stat-card:hover { transform: none; }
+  .workout-card-item:hover { transform: none; }
+  body { font-size: 0.95rem; }
+  .container { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand-fitdaily { font-size: 1.2rem; }
+  .stat-card .stat-number { font-size: 1.3rem; }
+  .stat-card .stat-label { font-size: 0.75rem; }
+  .stat-card .stat-icon { font-size: 1.5rem; }
+  .page-header h2 { font-size: 1.2rem; }
+  .glass-card { padding: 1rem; }
+  .btn-gradient { padding: 0.5rem 1rem; font-size: 0.85rem; }
+}
+
+/* --- Mobile Nav --- */
+.mobile-nav {
+  display: none; background: var(--bg-navbar);
+  border-bottom: 1px solid var(--border-color);
+}
+.mobile-nav.show { display: block; animation: slideDown 0.3s ease; }
+
+/* --- Filter Buttons --- */
+.filter-btn.active {
+  background: var(--accent) !important; color: white !important;
+  border-color: var(--accent) !important;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #8b9cf7; }
+
+/* --- Selection --- */
+::selection { background: rgba(var(--accent-rgb),0.3); color: var(--text-primary); }
+
+/* --- Safe area for mobile --- */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
