@@ -28,9 +28,9 @@
             </div>
 
             <div class="auth-logo">
-                <i class="bi bi-lightning-charge-fill"></i> FitDaily
+                <img src="/images/logo.png" alt="FitDaily" width="36" height="36" style="vertical-align: bottom; margin-right: 5px; border-radius: 5px;"> FitDaily
             </div>
-            <p class="auth-subtitle">Buat akun baru & mulai hidup sehat</p>
+            <p class="auth-subtitle">Create a new account & start living healthy</p>
 
             <?php if (session()->getFlashdata('error')): ?>
                 <div class="alert-glass alert-glass-danger mb-3">
@@ -42,9 +42,9 @@
 
                 <div class="mb-3">
                     <label class="form-label-glass">
-                        <i class="bi bi-person"></i> Nama Lengkap
+                        <i class="bi bi-person"></i> Full Name
                     </label>
-                    <input type="text" name="nama" class="form-control form-control-glass" placeholder="Nama kamu" required minlength="3">
+                    <input type="text" name="nama" class="form-control form-control-glass" placeholder="Your name" required minlength="3">
                 </div>
 
                 <div class="mb-3">
@@ -58,17 +58,17 @@
                     <label class="form-label-glass">
                         <i class="bi bi-lock"></i> Password
                     </label>
-                    <input type="password" name="password" class="form-control form-control-glass" placeholder="Min. 6 karakter" required minlength="6">
+                    <input type="password" name="password" class="form-control form-control-glass" placeholder="Min. 6 characters" required minlength="6">
                 </div>
 
                 <button type="submit" class="btn-gradient w-100 py-2" style="font-size:1rem;">
-                    <i class="bi bi-person-plus-fill"></i> Daftar
+                    <i class="bi bi-person-plus-fill"></i> Register
                 </button>
 
             </form>
 
             <div class="text-center mt-4">
-                <span style="color:var(--text-muted);">Sudah punya akun?</span>
+                <span style="color:var(--text-muted);">Already have an account?</span>
                 <a href="/login" style="font-weight:600;"> Login</a>
             </div>
 

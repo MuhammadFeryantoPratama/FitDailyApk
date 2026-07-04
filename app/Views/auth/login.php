@@ -29,9 +29,9 @@
             </div>
 
             <div class="auth-logo">
-                <i class="bi bi-lightning-charge-fill"></i> FitDaily
+                <img src="/images/logo.png" alt="FitDaily" width="36" height="36" style="vertical-align: bottom; margin-right: 5px; border-radius: 5px;"> FitDaily
             </div>
-            <p class="auth-subtitle">Masuk ke akun kamu</p>
+            <p class="auth-subtitle">Sign in to your account</p>
 
             <?php if (session()->getFlashdata('success')): ?>
                 <div class="alert-glass alert-glass-success mb-3">
@@ -60,16 +60,16 @@
                     </label>
                     <input type="password" name="password" class="form-control form-control-glass" placeholder="••••••••" required>
                 </div>
-
+                
                 <button type="submit" class="btn-gradient w-100 py-2" style="font-size:1rem;">
-                    <i class="bi bi-box-arrow-in-right"></i> Masuk
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In
                 </button>
 
             </form>
 
             <div class="text-center mt-4">
-                <span style="color:var(--text-muted);">Belum punya akun?</span>
-                <a href="/register" style="font-weight:600;"> Daftar Sekarang</a>
+                <span style="color:var(--text-muted);">Don't have an account?</span>
+                <a href="/register" style="font-weight:600;"> Register Now</a>
             </div>
 
         </div>

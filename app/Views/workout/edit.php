@@ -15,7 +15,7 @@
 
         <div class="mb-4 animate-fadeInUp">
             <a href="/workout" style="color:var(--text-muted);font-size:0.85rem;">
-                <i class="bi bi-arrow-left"></i> Kembali ke Workout
+                <i class="bi bi-arrow-left"></i> Back to Workouts
             </a>
         </div>
 
@@ -27,14 +27,14 @@
             <form action="/workout/update/<?= $workout['id'] ?>" method="post">
 
                 <div class="mb-3">
-                    <label class="form-label-glass">Nama Workout</label>
+                    <label class="form-label-glass">Workout Name</label>
                     <input type="text" name="nama_latihan" class="form-control form-control-glass"
                            value="<?= esc($workout['nama_latihan']) ?>" required>
                 </div>
 
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
-                        <label class="form-label-glass">Kategori</label>
+                        <label class="form-label-glass">Category</label>
                         <select name="kategori" class="form-control form-control-glass" required>
                             <?php
                             $categories = ['Chest','Back','Shoulder','Leg','Cardio','Abs','Full Body'];
@@ -47,7 +47,7 @@
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label-glass">Durasi (Menit)</label>
+                        <label class="form-label-glass">Duration (Minutes)</label>
                         <input type="number" name="durasi" class="form-control form-control-glass"
                                value="<?= esc($workout['durasi']) ?>" min="1" required>
                     </div>
@@ -55,7 +55,7 @@
 
                 <div class="row g-3 mb-4">
                     <div class="col-md-6">
-                        <label class="form-label-glass">Tanggal</label>
+                        <label class="form-label-glass">Date</label>
                         <input type="date" name="tanggal" class="form-control form-control-glass"
                                value="<?= esc($workout['tanggal']) ?>" required>
                     </div>
@@ -63,7 +63,7 @@
                         <label class="form-label-glass">Status</label>
                         <select name="status" class="form-control form-control-glass">
                             <option value="Pending" <?= $workout['status'] === 'Pending' ? 'selected' : '' ?>>⏳ Pending</option>
-                            <option value="Selesai" <?= $workout['status'] === 'Selesai' ? 'selected' : '' ?>>✅ Selesai</option>
+                            <option value="Selesai" <?= $workout['status'] === 'Selesai' ? 'selected' : '' ?>>✅ Completed</option>
                         </select>
                     </div>
                 </div>

@@ -17,7 +17,15 @@ class Paket extends BaseController
         $commitmentModel = new CommitmentModel();
         $userId = session()->get('id');
 
-        $data['packages'] = $packageModel->findAll();
+        $packages = $packageModel->findAll();
+        
+        $order = ['Mudah' => 1, 'Sedang' => 2, 'Berat' => 3, 'Rekomendasi' => 4];
+        usort($packages, function($a, $b) use ($order) {
+            $rankA = $order[$a['tingkat']] ?? 99;
+            $rankB = $order[$b['tingkat']] ?? 99;
+            return $rankA <=> $rankB;
+        });
+        $data['packages'] = $packages;
 
         // Cek apakah user sudah punya commitment aktif
         $data['activeCommitment'] = $commitmentModel
@@ -72,7 +80,7 @@ class Paket extends BaseController
             ->first();
 
         if ($existing) {
-            return redirect()->back()->with('error', 'Kamu sudah punya paket aktif! Selesaikan dulu atau batalkan.');
+            return redirect()->back()->with('error', 'You already have an active package! Complete it first or cancel.');
         }
 
         $package = $packageModel->find($id);
@@ -90,7 +98,7 @@ class Paket extends BaseController
             'hari_selesai'     => 0,
         ]);
 
-        session()->setFlashdata('success', "Kamu berkomitmen pada paket \"{$package['nama_paket']}\" selama {$package['durasi_hari']} hari! 💪");
+        session()->setFlashdata('success', "You committed to the \"{$package['nama_paket']}\" package for {$package['durasi_hari']} days! 💪");
         return redirect()->to('/paket/commitment');
     }
 
@@ -109,7 +117,7 @@ class Paket extends BaseController
             ->first();
 
         if (!$commitment) {
-            return redirect()->to('/paket')->with('error', 'Belum ada paket aktif. Pilih paket dulu!');
+            return redirect()->to('/paket')->with('error', 'No active package yet. Choose a package first!');
         }
 
         $data['commitment'] = $commitment;
@@ -184,7 +192,7 @@ class Paket extends BaseController
             ->first();
 
         if ($exists) {
-            return redirect()->back()->with('error', 'Sudah check-in hari ini!');
+            return redirect()->back()->with('error', 'Already checked-in today!');
         }
 
         // Simpan log
@@ -214,9 +222,9 @@ class Paket extends BaseController
             $userModel->update($userId, [
                 'poin' => ($user['poin'] ?? 0) + 10 + 100,
             ]);
-            session()->setFlashdata('success', '🎉 SELAMAT! Kamu berhasil menyelesaikan paket ' . $package['nama_paket'] . '! +100 bonus poin!');
+            session()->setFlashdata('success', '🎉 CONGRATS! You successfully completed the ' . $package['nama_paket'] . ' package! +100 bonus points!');
         } else {
-            session()->setFlashdata('success', 'Check-in berhasil! +10 poin 💪 (Hari ' . $hariSelesai . '/' . $package['durasi_hari'] . ')');
+            session()->setFlashdata('success', 'Check-in successful! +10 points 💪 (Day ' . $hariSelesai . '/' . $package['durasi_hari'] . ')');
         }
 
         // Update session poin
@@ -237,7 +245,7 @@ class Paket extends BaseController
 
         if ($commitment) {
             $commitmentModel->update($commitment['id'], ['status' => 'Gagal']);
-            session()->setFlashdata('success', 'Paket dibatalkan.');
+            session()->setFlashdata('success', 'Package canceled.');
         }
 
         return redirect()->to('/paket');

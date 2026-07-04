@@ -8,8 +8,11 @@ class Auth extends BaseController
 {
     public function login()
     {
-        // Jika sudah login, redirect ke dashboard
+        // Jika sudah login, redirect ke dashboard (atau admin)
         if (session()->get('logged_in')) {
+            if (session()->get('email') === 'adminfitdaily@gmail.com') {
+                return redirect()->to('/admin/users');
+            }
             return redirect()->to('/dashboard');
         }
 
@@ -19,6 +22,9 @@ class Auth extends BaseController
     public function register()
     {
         if (session()->get('logged_in')) {
+            if (session()->get('email') === 'adminfitdaily@gmail.com') {
+                return redirect()->to('/admin/users');
+            }
             return redirect()->to('/dashboard');
         }
 
@@ -36,7 +42,7 @@ class Auth extends BaseController
         ]);
 
         if (!$validation->withRequest($this->request)->run()) {
-            return redirect()->back()->with('error', 'Data tidak valid. Pastikan semua field terisi dengan benar.');
+            return redirect()->back()->with('error', 'Invalid data. Please ensure all fields are correctly filled.');
         }
 
         $userModel = new UserModel();
@@ -52,7 +58,7 @@ class Auth extends BaseController
         if ($existingUser) {
             session()->setFlashdata(
                 'error',
-                'Email sudah terdaftar!'
+                'Email is already registered!'
             );
 
             return redirect()->to('/register');
@@ -70,7 +76,7 @@ class Auth extends BaseController
 
         session()->setFlashdata(
             'success',
-            'Register berhasil! Silakan login.'
+            'Registration successful! Please sign in.'
         );
 
         return redirect()->to('/login');
@@ -87,17 +93,28 @@ class Auth extends BaseController
 
         if ($user && password_verify($password, $user['password'])) {
 
+            if (isset($user['status']) && $user['status'] === 'Inactive') {
+                session()->setFlashdata('error', 'Your account has been deactivated. Please contact support.');
+                return redirect()->back();
+            }
+
             session()->set([
                 'id' => $user['id'],
                 'nama' => $user['nama'],
+                'username' => $user['username'] ?? null,
                 'email' => $user['email'],
+                'foto_profil' => $user['foto_profil'] ?? null,
                 'logged_in' => true
             ]);
+
+            if ($user['email'] === 'adminfitdaily@gmail.com') {
+                return redirect()->to('/admin/users');
+            }
 
             return redirect()->to('/dashboard');
         }
 
-        session()->setFlashdata('error', 'Email atau password salah!');
+        session()->setFlashdata('error', 'Incorrect email or password!');
         return redirect()->back();
     }
 

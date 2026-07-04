@@ -7,7 +7,7 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
 <?= $this->section('content') ?>
 
 <div class="mb-3 animate-fadeInUp">
-    <a href="/paket" style="color:var(--text-muted);font-size:0.85rem;"><i class="bi bi-arrow-left"></i> Kembali ke Paket</a>
+    <a href="/paket" style="color:var(--text-muted);font-size:0.85rem;"><i class="bi bi-arrow-left"></i> Back to Packages</a>
 </div>
 
 <!-- Header -->
@@ -18,15 +18,15 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
             <h2 style="font-weight:800;color:var(--text-primary);margin:0.3rem 0 0;"><?= esc($package['nama_paket']) ?></h2>
             <p style="color:var(--text-secondary);margin:0.3rem 0 0;"><?= esc($package['deskripsi']) ?></p>
             <div class="d-flex gap-3 mt-2" style="font-size:0.85rem;color:var(--text-muted);">
-                <span><i class="bi bi-bar-chart"></i> <?= esc($package['tingkat']) ?></span>
-                <span><i class="bi bi-calendar3"></i> <?= $package['durasi_hari'] ?> hari</span>
-                <span><i class="bi bi-trophy"></i> +<?= $package['durasi_hari'] * 10 + 100 ?> poin max</span>
+                <span><i class="bi bi-bar-chart"></i> <?= $package['tingkat'] === 'Rekomendasi' ? 'Featured' : ($package['tingkat'] === 'Mudah' ? 'Easy' : ($package['tingkat'] === 'Sedang' ? 'Medium' : ($package['tingkat'] === 'Berat' ? 'Hard' : esc($package['tingkat'])))) ?></span>
+                <span><i class="bi bi-calendar3"></i> <?= $package['durasi_hari'] ?> days</span>
+                <span><i class="bi bi-trophy"></i> +<?= $package['durasi_hari'] * 10 + 100 ?> max points</span>
             </div>
         </div>
         <?php if (!$activeCommitment): ?>
-            <a href="/paket/commit/<?= $package['id'] ?>" class="btn-gradient"
-               onclick="return confirm('Yakin komit paket ini?')">
-                <i class="bi bi-lightning-charge"></i> Mulai 30 Hari!
+            <a href="#" class="btn-gradient"
+               onclick="event.preventDefault(); fitdailyConfirm({ title: 'Start Package?', message: 'Are you sure you want to commit to <?= esc($package['nama_paket']) ?>? Collect points and reach your goals! 🔥', confirmUrl: '/paket/commit/<?= $package['id'] ?>', confirmText: 'Yes, Start!' })">
+                <i class="bi bi-lightning-charge"></i> Start 30 Days!
             </a>
         <?php endif; ?>
     </div>
@@ -48,7 +48,10 @@ $dayColors = [
 
             <div class="d-flex justify-content-between align-items-center mb-2 mt-1">
                 <span style="font-weight:700;font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent);">
-                    <?= esc($day['hari']) ?>
+                    <?php 
+                    $engDays = ['Senin'=>'Monday', 'Selasa'=>'Tuesday', 'Rabu'=>'Wednesday', 'Kamis'=>'Thursday', 'Jumat'=>'Friday', 'Sabtu'=>'Saturday', 'Minggu'=>'Sunday'];
+                    echo esc($engDays[$day['hari']] ?? $day['hari']);
+                    ?>
                 </span>
                 <?php if ($day['is_rest']): ?>
                     <span class="badge-success-glass" style="font-size:0.7rem;">REST</span>

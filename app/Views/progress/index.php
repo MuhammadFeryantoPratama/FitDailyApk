@@ -17,7 +17,7 @@
 <?php endif; ?>
 
 <div class="page-header animate-fadeInUp">
-    <h2><i class="bi bi-graph-up-arrow"></i> Progress & Kesehatan</h2>
+    <h2><i class="bi bi-graph-up-arrow"></i> Progress & Health</h2>
 </div>
 
 <div class="row g-4">
@@ -26,14 +26,14 @@
     <div class="col-lg-5 animate-fadeInUp animate-delay-1">
         <div class="glass-card">
             <h5 style="font-weight:700;margin-bottom:1.2rem;color:var(--text-primary);">
-                <i class="bi bi-plus-circle-fill" style="color:var(--accent);"></i> Catat Progress Baru
+                <i class="bi bi-plus-circle-fill" style="color:var(--accent);"></i> Log New Progress
             </h5>
 
             <form action="/progress/store" method="post">
 
                 <div class="row g-3 mb-3">
                     <div class="col-6">
-                        <label class="form-label-glass">Berat Badan (kg)</label>
+                        <label class="form-label-glass">Weight (kg)</label>
                         <input type="number" name="berat_badan" class="form-control form-control-glass"
                                placeholder="58" step="0.1" min="1" required>
                     </div>
@@ -45,19 +45,19 @@
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label-glass">Tanggal</label>
+                    <label class="form-label-glass">Date</label>
                     <input type="date" name="tanggal" class="form-control form-control-glass"
                            value="<?= date('Y-m-d') ?>" required>
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label-glass">Catatan (opsional)</label>
+                    <label class="form-label-glass">Notes (optional)</label>
                     <textarea name="catatan" class="form-control form-control-glass" rows="3"
-                              placeholder="Bagaimana perasaanmu hari ini?"></textarea>
+                              placeholder="How are you feeling today?"></textarea>
                 </div>
 
                 <button type="submit" class="btn-gradient w-100 py-2">
-                    <i class="bi bi-save"></i> Simpan Progress
+                    <i class="bi bi-save"></i> Save Progress
                 </button>
 
             </form>
@@ -68,7 +68,7 @@
     <div class="col-lg-7 animate-fadeInUp animate-delay-2">
         <div class="glass-card">
             <h5 style="font-weight:700;margin-bottom:1.2rem;color:var(--text-primary);">
-                <i class="bi bi-clock-history"></i> Riwayat Progress
+                <i class="bi bi-clock-history"></i> Progress History
             </h5>
 
             <?php if (!empty($progress)): ?>
@@ -96,7 +96,7 @@
                                 </div>
                                 <a href="/progress/delete/<?= $p['id'] ?>" class="btn-danger-glass"
                                    style="font-size:0.7rem;padding:0.25rem 0.5rem;white-space:nowrap;"
-                                   onclick="return confirm('Hapus progress ini?')">
+                                   onclick="event.preventDefault(); fitdailyConfirm({ title: 'Delete Progress?', message: 'Are you sure you want to delete this progress?', confirmUrl: '/progress/delete/<?= $p['id'] ?>', confirmText: 'Yes, Delete', type: 'danger' })">
                                     <i class="bi bi-trash"></i>
                                 </a>
                             </div>
@@ -106,7 +106,7 @@
             <?php else: ?>
                 <div class="empty-state">
                     <i class="bi bi-clipboard-data d-block"></i>
-                    <p>Belum ada data progress. Mulai catat sekarang!</p>
+                    <p>No progress data yet. Start logging now!</p>
                 </div>
             <?php endif; ?>
         </div>

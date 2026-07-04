@@ -111,6 +111,8 @@ class Filters extends BaseFilters
     public array $filters = [
         'auth' => [
             'before' => [
+                'admin',
+                'admin/*',
                 'dashboard',
                 'dashboard/*',
                 'workout',
@@ -123,6 +125,12 @@ class Filters extends BaseFilters
                 'leaderboard/*',
                 'contact',
                 'contact/*',
+                'diet',
+                'diet/*',
+                'profile',
+                'profile/*',
+                'settings',
+                'settings/*',
             ],
         ],
     ];

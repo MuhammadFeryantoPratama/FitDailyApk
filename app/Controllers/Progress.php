@@ -31,7 +31,7 @@ class Progress extends BaseController
         ]);
 
         if (!$validation->withRequest($this->request)->run()) {
-            return redirect()->back()->with('error', 'Data tidak valid.');
+            return redirect()->back()->with('error', 'Invalid data.');
         }
 
         $model->save([
@@ -42,7 +42,7 @@ class Progress extends BaseController
             'tanggal'     => $this->request->getPost('tanggal'),
         ]);
 
-        session()->setFlashdata('success', 'Progress berhasil ditambahkan!');
+        session()->setFlashdata('success', 'Progress added successfully!');
         return redirect()->to('/progress');
     }
 
@@ -54,7 +54,7 @@ class Progress extends BaseController
         $progress = $model->where('user_id', session()->get('id'))->find($id);
         if ($progress) {
             $model->delete($id);
-            session()->setFlashdata('success', 'Progress berhasil dihapus.');
+            session()->setFlashdata('success', 'Progress deleted successfully.');
         }
 
         return redirect()->to('/progress');

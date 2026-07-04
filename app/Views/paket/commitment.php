@@ -30,18 +30,18 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
             <span style="font-size:2rem;"><?= $emojiMap[$package['tingkat']] ?? '&#x1F4AA;' ?></span>
             <h3 style="font-weight:800;color:var(--text-primary);margin:0;"><?= esc($package['nama_paket']) ?></h3>
             <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">
-                Hari ke-<?= $hariKe ?> dari <?= $package['durasi_hari'] ?> hari
+                Day <?= $hariKe ?> of <?= $package['durasi_hari'] ?> days
             </p>
         </div>
-        <a href="/paket/cancel" class="btn-danger-glass" style="font-size:0.8rem;" onclick="return confirm('Yakin batalkan? Progressmu akan hilang!')">
-            <i class="bi bi-x-lg"></i> Batalkan
+        <a href="/paket/cancel" class="btn-danger-glass" style="font-size:0.8rem;" onclick="event.preventDefault(); fitdailyConfirm({ title: 'Cancel Package?', message: 'Are you sure? Your progress will be lost!', confirmUrl: '/paket/cancel', confirmText: 'Yes, Cancel', type: 'danger' })">
+            <i class="bi bi-x-lg"></i> Cancel
         </a>
     </div>
 
     <!-- Progress Bar -->
     <div style="margin-top:1rem;">
         <div class="d-flex justify-content-between" style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.3rem;">
-            <span><?= $totalCheckIns ?>/<?= $package['durasi_hari'] ?> hari selesai</span>
+            <span><?= $totalCheckIns ?>/<?= $package['durasi_hari'] ?> days completed</span>
             <span><?= $progress ?>%</span>
         </div>
         <div style="height:8px;border-radius:10px;background:var(--bg-input);overflow:hidden;">
@@ -56,10 +56,14 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
         <div class="glass-card">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 style="font-weight:700;color:var(--text-primary);margin:0;">
-                    <i class="bi bi-calendar-check"></i> Latihan Hari Ini — <?= $todayName ?>
+                    <?php 
+                    $engDays = ['Senin'=>'Monday', 'Selasa'=>'Tuesday', 'Rabu'=>'Wednesday', 'Kamis'=>'Thursday', 'Jumat'=>'Friday', 'Sabtu'=>'Saturday', 'Minggu'=>'Sunday'];
+                    $displayTodayName = $engDays[$todayName] ?? $todayName;
+                    ?>
+                    <i class="bi bi-calendar-check"></i> Today's Workout — <?= $displayTodayName ?>
                 </h5>
                 <?php if ($todayDay && !$todayDay['is_rest']): ?>
-                    <span style="font-size:0.8rem;color:var(--text-muted);"><i class="bi bi-clock"></i> <?= $todayDay['durasi_menit'] ?> menit</span>
+                    <span style="font-size:0.8rem;color:var(--text-muted);"><i class="bi bi-clock"></i> <?= $todayDay['durasi_menit'] ?> mins</span>
                 <?php endif; ?>
             </div>
 
@@ -87,19 +91,19 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <div class="empty-state" style="padding:1.5rem;"><p>Tidak ada latihan hari ini.</p></div>
+                <div class="empty-state" style="padding:1.5rem;"><p>No workouts today.</p></div>
             <?php endif; ?>
 
             <!-- Check-in Button -->
             <div class="mt-3">
                 <?php if ($todayCheckedIn): ?>
                     <button class="btn-success-glass w-100 py-2" disabled style="font-size:1rem;opacity:0.7;">
-                        <i class="bi bi-check-circle-fill"></i> Sudah Check-in Hari Ini ✅
+                        <i class="bi bi-check-circle-fill"></i> Already Checked-in Today ✅
                     </button>
                 <?php else: ?>
                     <form action="/paket/checkin" method="post">
                         <button type="submit" class="btn-gradient w-100 py-2" style="font-size:1rem;">
-                            <i class="bi bi-check2-circle"></i> Check-in Selesai Latihan (+10 poin)
+                            <i class="bi bi-check2-circle"></i> Check-in Completed (+10 points)
                         </button>
                     </form>
                 <?php endif; ?>
@@ -120,7 +124,7 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
             <div class="col-6 animate-fadeInUp animate-delay-3">
                 <div class="stat-card stat-card-4" style="padding:1rem;">
                     <div class="stat-number" style="font-size:1.5rem;"><?= $totalCheckIns * 10 ?></div>
-                    <div class="stat-label">Poin</div>
+                    <div class="stat-label">Points</div>
                 </div>
             </div>
         </div>
@@ -128,7 +132,7 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
         <!-- Recent Logs -->
         <div class="glass-card animate-fadeInUp animate-delay-4">
             <h6 style="font-weight:700;color:var(--text-primary);margin-bottom:0.8rem;">
-                <i class="bi bi-clock-history"></i> Riwayat Check-in
+                <i class="bi bi-clock-history"></i> Check-in History
             </h6>
             <?php if (!empty($logs)): ?>
                 <?php foreach ($logs as $log): ?>
@@ -138,7 +142,7 @@ $emojiMap = ['Mudah' => '&#x1F331;', 'Sedang' => '&#x26A1;', 'Berat' => '&#x1F52
                     </div>
                 <?php endforeach; ?>
             <?php else: ?>
-                <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">Belum ada check-in.</p>
+                <p style="color:var(--text-muted);font-size:0.85rem;margin:0;">No check-ins yet.</p>
             <?php endif; ?>
         </div>
     </div>

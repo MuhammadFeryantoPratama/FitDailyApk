@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\WorkoutModel;
+use App\Models\WorkoutHistoryModel;
 
 class Workout extends BaseController
 {
@@ -36,7 +37,7 @@ class Workout extends BaseController
         ]);
 
         if (!$validation->withRequest($this->request)->run()) {
-            return redirect()->back()->with('error', 'Data tidak valid. Pastikan semua field terisi.');
+            return redirect()->back()->with('error', 'Invalid data. Please ensure all fields are filled.');
         }
 
         $model = new WorkoutModel();
@@ -50,7 +51,7 @@ class Workout extends BaseController
             'status' => $this->request->getPost('status')
         ]);
 
-        session()->setFlashdata('success', 'Workout berhasil ditambahkan!');
+        session()->setFlashdata('success', 'Workout added successfully!');
         return redirect()->to('/workout');
     }
 
@@ -82,7 +83,7 @@ class Workout extends BaseController
         ]);
 
         if (!$validation->withRequest($this->request)->run()) {
-            return redirect()->back()->with('error', 'Data tidak valid.');
+            return redirect()->back()->with('error', 'Invalid data.');
         }
 
         $model = new WorkoutModel();
@@ -95,7 +96,7 @@ class Workout extends BaseController
             'status' => $this->request->getPost('status')
         ]);
 
-        session()->setFlashdata('success', 'Workout berhasil diupdate!');
+        session()->setFlashdata('success', 'Workout updated successfully!');
         return redirect()->to('/workout');
     }
 
@@ -107,9 +108,66 @@ class Workout extends BaseController
         $workout = $model->where('user_id', session()->get('id'))->find($id);
         if ($workout) {
             $model->delete($id);
-            session()->setFlashdata('success', 'Workout berhasil dihapus.');
+            session()->setFlashdata('success', 'Workout deleted successfully.');
         }
 
+        return redirect()->to('/workout');
+    }
+
+    public function resetAll()
+    {
+        $model = new WorkoutModel();
+        $historyModel = new WorkoutHistoryModel();
+        $userId = session()->get('id');
+
+        // Get all completed workouts for this user
+        $completedWorkouts = $model
+            ->where('user_id', $userId)
+            ->where('status', 'Selesai')
+            ->findAll();
+
+        if (empty($completedWorkouts)) {
+            session()->setFlashdata('error', 'No completed workouts found.');
+            return redirect()->to('/workout');
+        }
+
+        // Ensure workout_history table exists
+        $db = \Config\Database::connect();
+        $forge = \Config\Database::forge();
+        if (!$db->tableExists('workout_history')) {
+            $forge->addField([
+                'id' => ['type' => 'INT', 'auto_increment' => true],
+                'user_id' => ['type' => 'INT'],
+                'workout_id' => ['type' => 'INT'],
+                'nama_latihan' => ['type' => 'VARCHAR', 'constraint' => 100],
+                'kategori' => ['type' => 'VARCHAR', 'constraint' => 50],
+                'durasi' => ['type' => 'INT'],
+                'tanggal' => ['type' => 'DATE'],
+                'completed_at' => ['type' => 'TIMESTAMP', 'null' => true],
+            ]);
+            $forge->addPrimaryKey('id');
+            $forge->addForeignKey('user_id', 'users', 'id', 'CASCADE', 'CASCADE');
+            $forge->createTable('workout_history', true);
+        }
+
+        // Save each completed workout to history, then delete from list
+        $count = 0;
+        foreach ($completedWorkouts as $workout) {
+            $historyModel->save([
+                'user_id'       => $workout['user_id'],
+                'workout_id'    => $workout['id'],
+                'nama_latihan'  => $workout['nama_latihan'],
+                'kategori'      => $workout['kategori'],
+                'durasi'        => $workout['durasi'],
+                'tanggal'       => $workout['tanggal'],
+                'completed_at'  => date('Y-m-d H:i:s'),
+            ]);
+
+            $model->delete($workout['id']);
+            $count++;
+        }
+
+        session()->setFlashdata('success', "$count workout(s) successfully reset! Completed data has been saved to history.");
         return redirect()->to('/workout');
     }
 }

@@ -53,6 +53,10 @@
   --shadow-glow: 0 0 40px rgba(102,126,234,0.2);
 }
 
+[data-theme="dark"] img[src="/images/logo.png"] {
+  filter: invert(1) brightness(2);
+}
+
 /* --- Base --- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -278,6 +282,16 @@ a:hover { color: #8b9cf7; }
   padding: 0.4rem 0.8rem; border-radius: 20px;
   font-weight: 600; font-size: 0.8rem;
 }
+.badge-danger-glass {
+  background: rgba(245,87,108,0.15); color: var(--danger);
+  padding: 0.4rem 0.8rem; border-radius: 20px;
+  font-weight: 600; font-size: 0.8rem;
+}
+.badge-purple-glass {
+  background: rgba(156,39,176,0.15); color: #d05ce3;
+  padding: 0.4rem 0.8rem; border-radius: 20px;
+  font-weight: 600; font-size: 0.8rem;
+}
 
 /* --- Alerts --- */
 .alert-glass {
@@ -303,6 +317,148 @@ a:hover { color: #8b9cf7; }
   background: var(--gradient-1); -webkit-background-clip: text;
   -webkit-text-fill-color: transparent; background-clip: text;
 }
+
+/* --- Custom Confirm Modal --- */
+.fitdaily-modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.fitdaily-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.fitdaily-modal {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 2rem 2rem 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(var(--accent-rgb), 0.1);
+  transform: scale(0.85) translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fitdaily-modal-overlay.active .fitdaily-modal {
+  transform: scale(1) translateY(0);
+}
+
+.fitdaily-modal-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--gradient-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.6rem;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.3);
+  animation: pulse 2s ease infinite;
+}
+
+.fitdaily-modal-icon.danger {
+  background: var(--gradient-2);
+  box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+}
+
+.fitdaily-modal-title {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.fitdaily-modal-msg {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 1.5rem;
+}
+
+.fitdaily-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.fitdaily-modal-btn {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.fitdaily-modal-btn.cancel {
+  background: var(--bg-input);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.fitdaily-modal-btn.cancel:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.fitdaily-modal-btn.confirm {
+  background: var(--gradient-1);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.3);
+}
+
+.fitdaily-modal-btn.confirm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.4);
+  color: #fff;
+  text-decoration: none;
+}
+
+.fitdaily-modal-btn.confirm.danger {
+  background: var(--gradient-2);
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+}
+
+.fitdaily-modal-btn.confirm.danger:hover {
+  box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4);
+}
+
+@media (max-width: 480px) {
+  .fitdaily-modal {
+    padding: 1.5rem;
+    border-radius: 20px;
+  }
+  .fitdaily-modal-actions {
+    flex-direction: column-reverse;
+  }
+}
+
 
 /* --- Auth Pages --- */
 .auth-wrapper {
@@ -481,5 +637,231 @@ a:hover { color: #8b9cf7; }
 /* --- Safe area for mobile --- */
 @supports (padding-bottom: env(safe-area-inset-bottom)) {
   body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* --- AdminLTE Custom Premium Transitions & Hover Lifts --- */
+.card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08) !important;
+}
+
+.list-group-item {
+  transition: all 0.2s ease;
+}
+.list-group-item:hover {
+  transform: translateX(4px);
+  background-color: rgba(var(--accent-rgb), 0.03) !important;
+}
+
+.small-box {
+  border-radius: 16px !important;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05) !important;
+  border: none !important;
+}
+.small-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12) !important;
+}
+
+.btn {
+  border-radius: 10px !important;
+  transition: all 0.2s ease-in-out;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* --- Premium Sidebar & Header Glassmorphism Overrides --- */
+
+/* Light mode sidebar: white/glass */
+.app-sidebar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-right: 1px solid var(--border-color) !important;
+}
+
+/* Dark mode sidebar: dark glass */
+[data-theme="dark"] .app-sidebar {
+  background: rgba(18, 18, 42, 0.85) !important;
+}
+
+/* Light mode sidebar text colors */
+.app-sidebar .nav-link {
+  color: var(--text-secondary) !important;
+}
+.app-sidebar .nav-link:hover {
+  color: var(--text-primary) !important;
+  background: rgba(var(--accent-rgb), 0.08) !important;
+}
+.app-sidebar .nav-link .nav-icon {
+  color: var(--text-muted) !important;
+}
+.app-sidebar .nav-link:hover .nav-icon {
+  color: var(--accent) !important;
+}
+.app-sidebar .nav-header {
+  color: var(--text-muted) !important;
+}
+.app-sidebar .sidebar-brand .brand-link {
+  color: var(--text-primary) !important;
+}
+
+/* Dark mode sidebar text */
+[data-theme="dark"] .app-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+[data-theme="dark"] .app-sidebar .nav-link:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+[data-theme="dark"] .app-sidebar .nav-link .nav-icon {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+[data-theme="dark"] .app-sidebar .nav-link:hover .nav-icon {
+  color: #fff !important;
+}
+[data-theme="dark"] .app-sidebar .nav-header {
+  color: rgba(255, 255, 255, 0.35) !important;
+}
+[data-theme="dark"] .app-sidebar .sidebar-brand .brand-link {
+  color: #fff !important;
+}
+
+.app-header {
+  background: rgba(255, 255, 255, 0.6) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(15, 15, 35, 0.6) !important;
+}
+
+/* Make sure active state in sidebar matches accent gradient */
+.sidebar-menu .nav-link.active {
+  background: var(--gradient-1) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.35) !important;
+}
+.sidebar-menu .nav-link.active .nav-icon {
+  color: #fff !important;
+}
+.sidebar-menu .nav-link.active p {
+  color: #fff !important;
+}
+
+/* --- Profile Avatar Upload --- */
+.profile-avatar-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 3px solid var(--accent);
+  background: var(--bg-card);
+}
+.profile-avatar-img, .profile-avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  color: var(--text-muted);
+}
+.profile-avatar-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  opacity: 0;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.profile-avatar-container:hover .profile-avatar-overlay {
+  opacity: 1;
+}
+
+/* --- Achievement Badges --- */
+.achievement-card {
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.achievement-card.locked {
+  background: var(--bg-input);
+  border: 1px solid var(--border-color);
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+.achievement-card.unlocked {
+  background: var(--bg-card);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  box-shadow: 0 5px 20px rgba(var(--accent-rgb), 0.15);
+}
+.achievement-card.unlocked::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--gradient-1);
+}
+.achievement-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  display: inline-block;
+}
+.achievement-card.locked .achievement-icon {
+  color: var(--text-muted);
+}
+.achievement-card.unlocked .achievement-icon {
+  color: #FFD700;
+}
+.achievement-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.2rem;
+}
+.achievement-label {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Fire animation for unlocked badges */
+.fire-anim {
+  animation: pulseFire 2s ease-in-out infinite alternate;
+  display: inline-block;
+}
+@keyframes pulseFire {
+  0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.5)); }
+  100% { transform: scale(1.15); filter: drop-shadow(0 0 15px rgba(255, 69, 0, 0.8)); }
 }
 
